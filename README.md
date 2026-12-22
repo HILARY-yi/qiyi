@@ -60,6 +60,6 @@ npm start             # 生产模式运行本地 Express + dist
 仓库内置两个 GitHub Actions 工作流：
 
 1. **Deploy website to GitHub Pages**：每次推送 `main` 后检查类型、构建前端，并发布到 `https://hilary-yi.github.io/qiyi/`。
-2. **Deploy API to Netlify**：每次推送 `main` 后把前端与 `netlify/functions/api.ts` 发布到 Netlify。仓库 Secrets 中保存 `NETLIFY_AUTH_TOKEN` 与 `NETLIFY_SITE_ID`。
+2. **Deploy API to Netlify**：按需手动触发，用于更新 `netlify/functions/api.ts` 与备用完整站点。仓库 Secrets 中保存 `NETLIFY_AUTH_TOKEN` 与 `NETLIFY_SITE_ID`。当前公网 AI 接口已部署在 `https://qiyi-memories-api.netlify.app`。
 
 GitHub Pages 属于纯静态托管，不能安全保存 Gemini API Key；因此前端仍在 GitHub Pages，聊天、语音转写与日记整理通过 Netlify Function 完成。若只在 Netlify 上运行，可直接使用同源 `/api/*`，无需 `VITE_API_BASE_URL`。
