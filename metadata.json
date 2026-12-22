@@ -1,0 +1,6 @@
+{
+  "name": "栖忆 · A Place for Memories",
+  "description": "把今天，轻轻放进花园里。一个包含语音倾诉、AI伙伴小栖、自动心情日记、会呼吸的心情树、30天心绪小径与九宫格手帐拼贴的私密回忆花园。",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

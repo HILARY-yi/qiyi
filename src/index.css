@@ -1,0 +1,436 @@
+@import "tailwindcss";
+
+:root {
+  --ivory-bg: #FBF8F3;
+  --cream-card: rgba(255, 253, 249, 0.84);
+  --parchment-line: rgba(226, 216, 202, 0.82);
+  --ink-brown: #3C3732;
+  --ink-muted: #786F66;
+  --sage: #8DA47E;
+  --sage-deep: #5B7352;
+  --blush: #E8A6BA;
+  --blush-soft: #FAE9EC;
+  --mist-blue: #B8D8E6;
+  --twilight-teal: #557C85;
+  --warm-gold: #E7BE78;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ivory-bg);
+  color: var(--ink-brown);
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-bubble {
+  font-family: "Fredoka", "Baloo 2", system-ui, sans-serif;
+}
+
+.font-diary {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+}
+
+.font-latin {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-storybook {
+  font-family: "Mystery Quest", "Cormorant Garamond", Georgia, serif;
+}
+
+/* Subtle powdery wax-crayon pastel grain overlay matching IMG_5436 */
+.crayon-grain {
+  position: relative;
+}
+.crayon-grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.55) 0.75px, transparent 0.9px),
+    radial-gradient(rgba(25, 20, 30, 0.35) 0.75px, transparent 0.95px);
+  background-size: 9px 9px, 13px 13px;
+  background-position: 0 0, 4px 5px;
+}
+
+/* Header mini pink bubble wordmark matching 997 liquid-chrome rose tone */
+.bubble-logo-nav {
+  font-family: "Baloo 2", "Fredoka", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #FFFBFD 0%, #FAD6E4 26%, #D77C9E 54%, #F2BCD2 78%, #A24A6F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.85px rgba(255, 248, 252, 0.95);
+  filter: drop-shadow(0 1.5px 0 rgba(145, 62, 96, 0.42)) drop-shadow(0 4px 10px rgba(226, 152, 182, 0.32));
+}
+
+/* Ethereal misty pastel dreamscape backdrop */
+.sanctuary-backdrop {
+  background-color: #EEF3F4;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 10% 14%, rgba(194, 224, 238, 0.65) 0%, transparent 68%),
+    radial-gradient(ellipse 58% 46% at 90% 10%, rgba(244, 209, 222, 0.56) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 50% at 22% 88%, rgba(214, 232, 217, 0.48) 0%, transparent 68%),
+    radial-gradient(ellipse 72% 55% at 80% 92%, rgba(248, 236, 218, 0.85) 0%, transparent 72%);
+}
+
+/* Translucent frosted-cream card letting the dreamscape breathe behind */
+.paper-card {
+  background-color: rgba(255, 253, 249, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 16px 42px rgba(102, 92, 86, 0.08),
+    0 2px 8px rgba(102, 92, 86, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.paper-texture {
+  background-color: #FAF6EE;
+  background-image:
+    radial-gradient(rgba(120, 104, 86, 0.025) 1px, transparent 0),
+    radial-gradient(rgba(198, 124, 94, 0.02) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.polaroid-card {
+  background: #FFFDF9;
+  border: 1px solid rgba(235, 225, 210, 0.9);
+  box-shadow: 0 10px 26px rgba(68, 60, 56, 0.16);
+}
+
+/* Ethereal drifting light motes */
+@keyframes mote-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(12px, -22px, 0) scale(1.18);
+    opacity: 0.85;
+  }
+}
+
+.ethereal-mote {
+  animation: mote-drift ease-in-out infinite;
+}
+
+/* Drifting snow & twinkling starlight */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(var(--drift, 24px), 108%, 0);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.22) 70%);
+  pointer-events: none;
+  animation: snowfall linear infinite;
+}
+
+@keyframes sparkle-float {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1.16);
+  }
+}
+
+.sparkle-twinkle {
+  animation: sparkle-float ease-in-out infinite;
+}
+
+@keyframes bubble-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+.bubble-float {
+  animation: bubble-bob 6.5s ease-in-out infinite;
+}
+
+/* Dynamic chalk/crayon line-drawing growth animation */
+@keyframes chalk-draw {
+  0% {
+    stroke-dashoffset: var(--path-len, 620);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: var(--target-opacity, 1);
+  }
+}
+
+.chalk-stroke {
+  stroke-dasharray: var(--path-len, 620);
+  stroke-dashoffset: var(--path-len, 620);
+  opacity: 0;
+  animation: chalk-draw var(--draw-dur, 1.5s) cubic-bezier(0.24, 0.82, 0.34, 1) forwards;
+  animation-delay: var(--draw-delay, 0s);
+}
+
+/* Soft scribbled whisper label fading in after strokes draw */
+@keyframes whisper-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: var(--whisper-opacity, 0.86);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.crayon-whisper {
+  opacity: 0;
+  animation: whisper-fade 0.85s ease-out forwards;
+  animation-delay: var(--whisper-delay, 1.4s);
+}
+
+/* Flower & leaf blooming pop animation */
+@keyframes bloom-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.18);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bloom-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: bloom-pop 0.72s cubic-bezier(0.18, 1.15, 0.35, 1) forwards;
+  animation-delay: var(--bloom-delay, 0.9s);
+}
+
+/* Gentle candle flame flicker & halo */
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(1.1, 1.16) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+.flame-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: flame-flicker 1.9s ease-in-out infinite;
+}
+
+/* Rising fountain water mist / golden dust motes */
+@keyframes mist-rise {
+  0% {
+    transform: translate3d(0, 6px, 0) scale(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(var(--mist-dx, 6px), -26px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.mist-rise {
+  animation: mist-rise 3.1s ease-out infinite;
+}
+
+/* Soft falling raindrops inside the tree scene */
+@keyframes rain-fall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-5px, 42px, 0);
+    opacity: 0;
+  }
+}
+
+.rain-drop {
+  animation: rain-fall 2.6s ease-in infinite;
+}
+
+/* Drifting tiny crayon snow specks */
+@keyframes snow-speck-fall {
+  0% {
+    transform: translate3d(0, -8px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--speck-dx, 10px), 34px, 0);
+    opacity: 0;
+  }
+}
+
+.snow-speck {
+  animation: snow-speck-fall 4.2s linear infinite;
+}
+
+/* Organic gentle sway for tree canopy & bouquet */
+@keyframes canopy-sway {
+  0%, 100% {
+    transform: rotate(-0.6deg);
+  }
+  50% {
+    transform: rotate(0.7deg);
+  }
+}
+
+.canopy-sway {
+  transform-origin: 50% 92%;
+  animation: canopy-sway 7.5s ease-in-out infinite;
+}
+
+/* Glowing diary leaf pulse */
+@keyframes leaf-breathe {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.leaf-glow {
+  animation: leaf-breathe 4.4s ease-in-out infinite;
+}
+
+/* Gentle voice wave bar */
+@keyframes wave-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-wave-bar {
+  transform-origin: center;
+  animation: wave-bar 0.88s ease-in-out infinite;
+}
+
+/* Smooth page enter */
+@keyframes scene-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.scene-enter {
+  animation: scene-fade 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .snowflake,
+  .sparkle-twinkle,
+  .bubble-float,
+  .ethereal-mote,
+  .canopy-sway,
+  .leaf-glow,
+  .rain-drop,
+  .snow-speck,
+  .mist-rise,
+  .flame-flicker,
+  .voice-wave-bar {
+    animation: none !important;
+  }
+  .chalk-stroke {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  .bloom-in,
+  .crayon-whisper {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(141, 164, 126, 0.36);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(141, 164, 126, 0.6);
+}
