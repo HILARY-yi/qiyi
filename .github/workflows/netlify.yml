@@ -27,8 +27,17 @@ jobs:
       - name: Type check
         run: npm run lint
 
+      - name: Verify Netlify credentials
+        run: |
+          curl -fsS -o /dev/null -w "Netlify API HTTP %{http_code}\n" \
+            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+            "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
       - name: Build and deploy to Netlify
-        run: npx --yes netlify-cli@27.33.0 deploy --build --prod
+        run: npx --yes netlify-cli@27.33.0 deploy --build --prod --auth "$NETLIFY_AUTH_TOKEN" --site "$NETLIFY_SITE_ID"
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
