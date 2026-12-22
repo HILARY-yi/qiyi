@@ -3,7 +3,7 @@
 一座安静的私密回忆花园：把今天轻轻放进暖绿雪屋，让情绪长成会呼吸的心情树，再用九宫格手帐把值得记住的瞬间收好。
 
 - **GitHub Pages 公开地址**：https://hilary-yi.github.io/qiyi/
-- **备用完整站点**：https://qiyi-memories-api.netlify.app
+- **备用完整站点**：https://qiyi-memories-ai.netlify.app
 - **源码仓库**：https://github.com/HILARY-yi/qiyi
 
 > 网站中的日记、照片、拼贴与聊天记录只保存在当前浏览器的 `localStorage` 中，不会上传到仓库，也不会写入服务器数据库。
@@ -53,13 +53,13 @@ npm start             # 生产模式运行本地 Express + dist
 | `GEMINI_API_KEY` | AI 功能必填 | 本地开发需手动配置；Netlify 使用 AI Gateway 自动注入 |
 | `ALLOWED_ORIGINS` | 可选 | 允许跨域调用 AI 接口的来源，默认包含 `https://hilary-yi.github.io` |
 | `VITE_BASE_PATH` | 构建时可选 | GitHub Pages 使用 `/qiyi/`，Netlify 使用 `/` |
-| `VITE_API_BASE_URL` | 构建时可选 | GitHub Pages 指向 `https://qiyi-memories-api.netlify.app`；同源部署留空 |
+| `VITE_API_BASE_URL` | 构建时可选 | GitHub Pages 指向 `https://qiyi-memories-ai.netlify.app`；同源部署留空 |
 
 ## 部署方式
 
 仓库内置两个 GitHub Actions 工作流：
 
 1. **Deploy website to GitHub Pages**：每次推送 `main` 后检查类型、构建前端，并发布到 `https://hilary-yi.github.io/qiyi/`。
-2. **Deploy API to Netlify**：按需手动触发，用于更新 `netlify/functions/api.ts` 与备用完整站点。仓库 Secrets 中保存 `NETLIFY_AUTH_TOKEN` 与 `NETLIFY_SITE_ID`。当前公网 AI 接口已部署在 `https://qiyi-memories-api.netlify.app`。
+2. **Deploy API to Netlify**：按需手动触发，用于更新 `netlify/functions/api.ts` 与备用完整站点。仓库 Secrets 中保存 `NETLIFY_AUTH_TOKEN` 与 `NETLIFY_SITE_ID`。当前公网 AI 接口已部署在 `https://qiyi-memories-ai.netlify.app`。
 
 GitHub Pages 属于纯静态托管，不能安全保存 Gemini API Key；因此前端仍在 GitHub Pages，聊天、语音转写与日记整理通过 Netlify Function 完成。若只在 Netlify 上运行，可直接使用同源 `/api/*`，无需 `VITE_API_BASE_URL`。

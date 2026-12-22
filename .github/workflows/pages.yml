@@ -37,7 +37,7 @@ jobs:
         run: npm run build
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
-          VITE_API_BASE_URL: https://qiyi-memories-api.netlify.app
+          VITE_API_BASE_URL: https://qiyi-memories-ai.netlify.app
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
