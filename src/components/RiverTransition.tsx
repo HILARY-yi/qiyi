@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { assetUrl } from '../lib/publicUrl';
 
 interface RiverTransitionProps {
   onBack: () => void;
@@ -24,7 +25,7 @@ export function RiverTransition({ onBack, onEnterGarden }: RiverTransitionProps)
   return (
     <section className="scene-enter relative min-h-screen w-full overflow-hidden bg-[#C7DEE8]">
       <img
-        src="/src/assets/images/river_shimmer_bg_1797935629899.jpg"
+        src={assetUrl('/src/assets/images/river_shimmer_bg_1797935629899.jpg')}
         alt="梦幻蓝粉水波河流"
         referrerPolicy="no-referrer"
         className="absolute inset-0 h-full w-full object-cover object-center"
@@ -46,7 +47,7 @@ export function RiverTransition({ onBack, onEnterGarden }: RiverTransitionProps)
         <div className="paper-card grid w-full max-w-3xl overflow-hidden rounded-[28px] md:grid-cols-[0.95fr_1.05fr]">
           <div className="relative hidden bg-[#FAF6EE] md:block">
             <img
-              src="/src/assets/images/oil_care_envelope_1797936214140.jpg"
+              src={assetUrl('/src/assets/images/oil_care_envelope_1797936214140.jpg')}
               alt="油画风花朵蜡封信封与熟睡小猫"
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover object-center"

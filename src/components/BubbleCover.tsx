@@ -1,4 +1,5 @@
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
+import { assetUrl } from '../lib/publicUrl';
 
 interface BubbleCoverProps {
   onEnter: () => void;
@@ -321,7 +322,7 @@ export function BubbleCover({ onEnter, ambientMuted, onToggleAmbient }: BubbleCo
     <section className="relative min-h-screen w-full overflow-hidden bg-[#C7DEE8]">
       {/* Dreamy oil-painted bunny rowing flower boat */}
       <img
-        src="/src/assets/images/oil_cover_bunny_boat_1797936212670.jpg"
+        src={assetUrl('/src/assets/images/oil_cover_bunny_boat_1797936212670.jpg')}
         alt="油画风格的小兔子划着鲜花小船"
         referrerPolicy="no-referrer"
         className="absolute inset-0 h-full w-full object-cover object-center"

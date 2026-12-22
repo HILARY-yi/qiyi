@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Download, Palette, RotateCcw, X } from 'lucide-react';
 import { EMOTION_COLORS, type CollageMotif, type DiaryEntry } from '../types';
 import { downloadShareCard, SHARE_CARD_THEMES } from '../lib/shareCard';
+import { assetUrl } from '../lib/publicUrl';
 import {
   CHALK_THEME_BACKDROPS,
   ChalkArtScenes,
@@ -52,7 +53,7 @@ export function DiaryEnvelopeModal({ entry, onClose }: DiaryEnvelopeModalProps) 
       >
         <div className="relative h-40 w-full overflow-hidden bg-[#FAF6EE]">
           <img
-            src="/src/assets/images/oil_care_envelope_1797936214140.jpg"
+            src={assetUrl('/src/assets/images/oil_care_envelope_1797936214140.jpg')}
             alt="油画风蜡封信封与小猫"
             referrerPolicy="no-referrer"
             className="h-full w-full object-cover object-center"

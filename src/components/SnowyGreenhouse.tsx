@@ -2,6 +2,7 @@ import { useRef, useState, type ChangeEvent } from 'react';
 import { BookOpen, ImagePlus, Mic, Moon, Square, Volume2, X } from 'lucide-react';
 import type { CareLetter, ChatTurn, DiaryEntry } from '../types';
 import { blobToBase64, stripExifAndResize } from '../lib/imageUtils';
+import { apiUrl, assetUrl } from '../lib/publicUrl';
 import { CrisisSupportCard } from './CrisisSupportCard';
 
 interface SnowyGreenhouseProps {
@@ -31,7 +32,7 @@ function BunnyAvatar() {
   return (
     <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-[#FFFDF8] bg-[#DCE9EE] shadow-sm">
       <img
-        src="/src/assets/images/oil_cover_bunny_boat_1797936212670.jpg"
+        src={assetUrl('/src/assets/images/oil_cover_bunny_boat_1797936212670.jpg')}
         alt="小栖"
         className="h-full w-full scale-[2.6] object-cover object-[50%_38%]"
       />
@@ -146,7 +147,7 @@ export function SnowyGreenhouse({
     setNotice(null);
     try {
       const audioBase64 = await blobToBase64(blob);
-      const resp = await fetch('/api/transcribe', {
+      const resp = await fetch(apiUrl('/api/transcribe'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ audioBase64, mimeType }),
@@ -184,7 +185,7 @@ export function SnowyGreenhouse({
     setLastInputWasVoice(false);
 
     try {
-      const resp = await fetch('/api/chat', {
+      const resp = await fetch(apiUrl('/api/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -249,7 +250,7 @@ export function SnowyGreenhouse({
     setSealing(true);
     setNotice(null);
     try {
-      const resp = await fetch('/api/diary/seal', {
+      const resp = await fetch(apiUrl('/api/diary/seal'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -292,7 +293,7 @@ export function SnowyGreenhouse({
           {/* Left oil-painted winter greenhouse with bunny & cat + gentle snowfall */}
           <div className="relative min-h-[280px] overflow-hidden rounded-[22px] bg-[#D8E7EC] lg:min-h-[430px]">
             <img
-              src="/src/assets/images/oil_cabin_bunny_cat_1797936214625.jpg"
+              src={assetUrl('/src/assets/images/oil_cabin_bunny_cat_1797936214625.jpg')}
               alt="油画风格的暖绿雪屋、喝热可可的小兔子与木栅栏上的猫咪"
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover object-center"
@@ -534,7 +535,7 @@ export function SnowyGreenhouse({
         <div className="grid items-stretch gap-5 lg:grid-cols-[44%_1fr]">
           <div className="overflow-hidden rounded-[22px] bg-[#FAF6EE]">
             <img
-              src="/src/assets/images/oil_care_envelope_1797936214140.jpg"
+              src={assetUrl('/src/assets/images/oil_care_envelope_1797936214140.jpg')}
               alt="油画风格的蜡封信封与熟睡小猫"
               referrerPolicy="no-referrer"
               className="h-full max-h-[340px] w-full object-cover object-center lg:max-h-full"

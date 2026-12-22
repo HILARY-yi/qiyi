@@ -18,6 +18,7 @@ import {
 } from '../types';
 import { addDays } from '../lib/careLetter';
 import { buildMonthTreeSummary, buildWeekTreeSummary, getAvailableMonths } from '../lib/moodTree';
+import { assetUrl } from '../lib/publicUrl';
 import {
   CHALK_THEME_BACKDROPS,
   ChalkArtScenes,
@@ -255,7 +256,7 @@ export function MoodGardenView({
             <div className="crayon-grain relative aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-[#3E6743] shadow-[0_14px_34px_rgba(52,86,56,0.2)]">
               {/* Ethereal soft-focus oil-painting meadow & bunny/cat base */}
               <img
-                src="/src/assets/images/oil_mood_tree_1797936214119.jpg"
+                src={assetUrl('/src/assets/images/oil_mood_tree_1797936214119.jpg')}
                 alt="油画风梦幻花园草地"
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 h-full w-full object-cover object-center opacity-28 blur-[0.5px]"
